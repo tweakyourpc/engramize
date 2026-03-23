@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>engramize</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">engramize scaffold</p>
+        <h1>Evaluation-driven memory workflow</h1>
+        <p class="lead">
+          This starter app keeps the workflow visible in code: evaluate, draft, approve, commit,
+          and verify.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Service</h2>
+        <dl class="stats">
+          <div>
+            <dt>Version</dt>
+            <dd>{{ version }}</dd>
+          </div>
+          <div>
+            <dt>Total memories</dt>
+            <dd>{{ stats.total_memories }}</dd>
+          </div>
+          <div>
+            <dt>Total chunks</dt>
+            <dd>{{ stats.total_chunks }}</dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd>{{ stats.backend }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <h2>Workflow</h2>
+        <ol class="steps">
+          <li><code>POST /api/evaluate</code> qualifies the candidate and reviews duplicates.</li>
+          <li><code>POST /api/draft</code> returns a normalized payload and markdown draft.</li>
+          <li><code>POST /api/commit</code> requires explicit approval before storing.</li>
+          <li><code>POST /api/verify</code> confirms direct read and semantic retrieval.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Approval Prompt</h2>
+        <blockquote>{{ approval_prompt }}</blockquote>
+      </section>
+    </main>
+  </body>
+</html>
