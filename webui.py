@@ -170,9 +170,13 @@ def create_app(backend: InMemoryMemoryBackend | None = None) -> Flask:
 app = create_app()
 
 
-if __name__ == "__main__":
+def main() -> None:
     app.run(
         host=app.config["SERVICE_HOST"],
         port=app.config["SERVICE_PORT"],
         debug=False,
     )
+
+
+if __name__ == "__main__":
+    main()

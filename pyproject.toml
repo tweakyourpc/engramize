@@ -8,10 +8,24 @@ dependencies = [
   "fastmcp~=3.1.1",
 ]
 
+[project.scripts]
+engramize-mcp = "server:main"
+engramize-web = "webui:main"
+
 [project.optional-dependencies]
 dev = [
   "pytest~=8.4.2",
 ]
+
+[tool.setuptools]
+include-package-data = true
+py-modules = ["server", "webui"]
+
+[tool.setuptools.packages.find]
+include = ["engramize*"]
+
+[tool.setuptools.package-data]
+engramize = ["../static/*", "../templates/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
